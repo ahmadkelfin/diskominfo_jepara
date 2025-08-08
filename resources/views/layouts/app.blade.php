@@ -1,132 +1,108 @@
 <!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ config('app.name', 'Task App') }}</title>
-    <!-- Bootstrap CSS (pastikan ini juga ada) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Font Awesome (untuk icon) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-    {{-- Vite Styles (jika digunakan) --}}
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-
-    <style>
-        body {
-            background: linear-gradient(to right, #e6f4ec, #d0ede1, #c2e7d9);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        .navbar {
-            background-color: #328E6E !important;
-        }
-
-        .navbar-brand,
-        .navbar-nav .nav-link {
-            color: #fff !important;
-            margin: 6px;
-        }
-
-        .navbar-brand:hover,
-        .navbar-nav .nav-link:hover {
-            color: #d4f5e9 !important;
-        }
-
-        .card {
-            border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        footer {
-            background-color: #328E6E;
-            color: #fff;
-            padding: 1rem 0;
-            text-align: center;
-        }
-
-        .btn-success {
-            background-color: #328E6E;
-            border-color: #328E6E;
-        }
-
-        .btn-success:hover {
-            background-color: #287a5c;
-            border-color: #287a5c;
-        }
-    </style>
-</head>
-
-<body class="d-flex flex-column min-vh-100">
-    <nav class="navbar navbar-expand-lg">
-        <div class="container">
-            <a class="navbar-brand" href="{{ url('/') }}">
-                Task Manager
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
-                aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav ms-auto align-items-center">
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('tasks.index') }}">Dashboard</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('tasks.create') }}">Buat Tugas</a>
-                    </li>
-
-                    @auth
-                        <li class="nav-item">
-                            <span class="nav-link text-white fw-semibold">Hallo {{ Auth::user()->name }}</span>
-                        </li>
-                        <li class="nav-item ">
-                            <form action="{{ route('logout') }}" method="POST" class="d-inline">
-                                @csrf
-                                <button class="btn btn-sm btn-outline-light ms-2">Logout</button>
-                            </form>
-                        </li>
-                    @else
-                        @if (!Route::is('login'))
-                            <li class="nav-item, btn-group">
-                                <a class="nav-link, btn btn-outline-light" href="{{ route('login') }}">Login</a>
-                            </li>
-                        @endif
-                        @if (!Route::is('register'))
-                            <li class="nav-item, btn-group ">
-                                <a class="nav-link, btn btn-outline-light " href="{{ route('register') }}">Register</a>
-                            </li>
-                        @endif
-                    @endauth
-
-                </ul>
-            </div>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DISKOMINFO JEPARA Clone</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  </head>
+  <body class="bg-gray-100 font-sans">
+    <!-- Navbar -->
+    <header class="bg-white shadow-md">
+      <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <img src="{{ asset('images/logo dinas.png') }}" alt="logo dinas" width="40">
+          <h1 class="text-xl font-semibold text-blue-800">DISKOMINFO JEPARA</h1>
         </div>
-    </nav>
+        <nav class="hidden md:flex gap-6 text-gray-700">
+          <a href="#" class="hover:text-blue-600">Beranda</a>
+          <a href="#" class="hover:text-blue-600">Berita</a>
+          <a href="#" class="hover:text-blue-600">Layanan</a>
+          <a href="#" class="hover:text-blue-600">Kontak</a>
+        </nav>
+      </div>
+    </header>
 
-    <main class="py-4">
-        <div class="container">
-            @yield('content')
+    <!-- Hero Section -->
+    <section class="bg-blue-800 text-white py-16">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-4">Selamat Datang di Website Resmi</h2>
+        <p class="text-lg mb-6">Dinas Komunikasi dan Informatika Kota JEPARA</p>
+        <a href="#" class="bg-white text-blue-800 font-semibold px-6 py-2 rounded hover:bg-gray-200 transition">Lihat Informasi</a>
+      </div>
+    </section>
+
+<section class="py-16 bg-white">
+  <div class="max-w-4xl mx-auto text-center px-4">
+    <h2 class="text-3xl font-bold text-gray-800 mb-4">
+      Layanan Diskominfo
+    </h2>
+    <main class="container mx-auto px-4 py-12">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 shadow rounded">
+          <h3 class="text-xl font-semibold mb-2 text-blue-700">Berita Terbaru</h3>
+          <p class="text-gray-700">Update informasi terbaru seputar kegiatan DISKOMINFO JEPARA.</p>
         </div>
+        <div class="bg-white p-6 shadow rounded">
+          <h3 class="text-xl font-semibold mb-2 text-blue-700">Layanan Publik</h3>
+          <p class="text-gray-700">Berbagai layanan yang dapat diakses masyarakat secara digital.</p>
+        </div>
+        <div class="bg-white p-6 shadow rounded">
+          <h3 class="text-xl font-semibold mb-2 text-blue-700">Hubungi Kami</h3>
+          <p class="text-gray-700">Silakan hubungi kami jika membutuhkan informasi atau bantuan lebih lanjut.</p>
+        </div>
+      </div>
     </main>
+    </p>
+  </div>
+</section>
 
-    <footer class="footer mt-auto">
-        <div class="container">
-            <p class="mb-0">&copy; {{ date('Y') }} Akhlish.khai`</p>
+<section class="py-10 bg-white">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-8">BERITA TERBARU</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+
+            <!-- Card 1 -->
+            <div class="bg-white shadow-md rounded-lg overflow-hidden">
+                <img src="https://via.placeholder.com/400x250" alt="Berita 1" class="w-full h-48 object-cover">
+                <div class="p-5">
+                    <h3 class="text-blue-600 font-semibold text-lg mb-2">Berita Terbaru</h3>
+                    <p class="text-gray-600 text-sm">Update informasi terbaru seputar kegiatan DISKOMINFO JEPARA.</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white shadow-md rounded-lg overflow-hidden">
+                <img src="https://via.placeholder.com/400x250" alt="Berita 2" class="w-full h-48 object-cover">
+                <div class="p-5">
+                    <h3 class="text-blue-600 font-semibold text-lg mb-2">Berita Terbaru</h3>
+                    <p class="text-gray-600 text-sm">Berbagai layanan yang dapat diakses masyarakat secara digital.</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white shadow-md rounded-lg overflow-hidden">
+                <img src="https://via.placeholder.com/400x250" alt="Berita 3" class="w-full h-48 object-cover">
+                <div class="p-5">
+                    <h3 class="text-blue-600 font-semibold text-lg mb-2">Berita Terbaru</h3>
+                    <p class="text-gray-600 text-sm">Silakan hubungi kami jika membutuhkan informasi atau bantuan lebih lanjut.</p>
+                </div>
+            </div>
+
         </div>
+    </div>
+</section>
+
+  
+    <!-- Footer -->
+    <footer class="bg-white border-t mt-12 py-4">
+      <div class="container mx-auto px-4 text-center text-sm text-gray-600">
+        &copy; 2025 Dinas Komunikasi dan Informatika Kota JEPARA. All rights reserved.
+      </div>
     </footer>
-
-    {{-- Bootstrap JS --}}
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- jQuery -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-    {{-- Stack scripts jika ada tambahan dari child views --}}
-    @stack('scripts')
-</body>
-
+  </body>
 </html>
+ 
+
+
+    

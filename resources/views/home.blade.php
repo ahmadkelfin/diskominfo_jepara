@@ -1,12 +1,15 @@
 @extends('layouts.app')
 
-
 @section('content')
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="fw-bold text-success">
-            <i class="bi bi-speedometer2 me-2"></i> Dashboard Task Akhlish.khai
+        <h2 class="fw-bold text-primary">
+            <i class="fas fa-tachometer-alt me-2"></i> Dashboard Kelfin
         </h2>
-
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('tasks.create') }}">
+                <i class="fas fa-square-plus me-1"></i>Buat Tugas
+            </a>
+        </li>
     </div>
 
     {{-- Search Bar --}}
@@ -15,9 +18,10 @@
             <input type="text" name="search" class="form-control" placeholder="Cari tugas..."
                 value="{{ request('search') }}">
             <button class="btn btn-primary" type="submit">
-                <i class="bi bi-search"></i> Cari
+                <i class="fas fa-search"></i> Cari
             </button>
         </div>
+
     </form>
 
     {{-- Pesan Status --}}
@@ -27,8 +31,8 @@
 
     {{-- Tabel Daftar Tugas --}}
     <div class="table-responsive">
-        <table class="table table-bordered table-hover align-middle ">
-            <thead style="background-color: #A8D5BA;" class="text-dark">
+        <table class="table table-bordered table-hover align-middle">
+            <thead style="background-color: #B2B0E8;" class="text-dark">
                 <tr>
                     <th>Judul</th>
                     <th>Deskripsi</th>
@@ -49,6 +53,7 @@
 
                         <td class="{{ $task->completed ? 'text-decoration-line-through text-muted' : '' }}">
                             {{ $task->description }}
+                        </td>
 
                         <td>
                             @php $priority = strtolower($task->priority); @endphp
@@ -73,6 +78,7 @@
                                     {{ $task->completed ? 'checked' : '' }}>
                             </form>
                         </td>
+
                         <td>
                             @if ($task->file)
                                 @php
@@ -91,6 +97,7 @@
                                 Tidak ada file
                             @endif
                         </td>
+
                         <td>
                             @if ($task->gambar)
                                 <img src="{{ asset('uploads/' . $task->gambar) }}" alt="Gambar"
@@ -99,6 +106,7 @@
                                 Tidak ada gambar
                             @endif
                         </td>
+
                         <td>
                             <a href="{{ route('tasks.edit', $task->id) }}" class="btn btn-sm btn-warning"
                                 title="Edit Tugas">
@@ -116,7 +124,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="text-center text-muted">Tidak ada tugas yang tersedia.</td>
+                        <td colspan="8" class="text-center text-muted">Tidak ada tugas yang tersedia.</td>
                     </tr>
                 @endforelse
             </tbody>
@@ -127,19 +135,19 @@
     <style>
         .tambah-tugas-btn {
             transition: all 0.3s ease;
-            border: 2px solid #A8BDA3;
+            border: 2px solid #7A85C1;
             background-color: transparent;
-            color: #198754;
+            color: #1A2A80;
         }
 
         .tambah-tugas-btn:hover {
             transform: scale(1.05);
-            background: #A8BDA3;
+            background-color: #7A85C1;
             color: white;
         }
 
         .footer {
-            background-color: #328E6E;
+            background-color: #1A2A80;
             color: #fff;
             padding: 1rem 0;
             text-align: center;
